@@ -224,6 +224,7 @@ const MOD = {
             return text.trimEnd() + "\n" + indexLine + "\n";
         });
 
+        await U.openFile(homePath, true);
         ctx.notice("✅ 例会已创建：" + folderName + "（含首页/会议记录/教研笔记）");
     }
 };
