@@ -43,6 +43,20 @@
 
 ---
 
+### 0. 全局默认 AI 凭证（统一配置专项 · 2026-12-01 老师拍板，跨线总案见根 PROGRESS §五.6）
+
+> 单用户（仅老师本人）前提下的定案：LLM 的 url / key 由 base 统一管理并落一份明文凭证文件，其他插件读取、读不到回退各自旧配置；**调用代码不统一**（各插件自留）。密钥明文随 vault 流转老师已接受（§五.6 口径），不再提示。
+
+- [ ] **设置页新增「全局默认 AI 凭证」块**（`src/quickAddSettingsTab.ts`）：url + key 两个输入框 + 「验证并保存」按钮（复用现有 [modelDiscoveryService](file:///x:/AI/projects/XDF-obsidian-system/obsidian-plugin/obsidian-plugin-XDF-base/src/ai/modelDiscoveryService.ts) 拉一次 `/models`，拉到即验证通过，清单顺带留存）。
+- [ ] **保存动作双写**：
+  1. 写凭证文件 `00.SYSTEM/xdf_base/config/ai-default.js`（内容 JSON：`{ baseUrl, apiKey }`；新目录 config/，由设置块写入，**不进释放清单**——ScriptReleaser 只动清单内文件，不会覆盖它）；
+  2. 同步 QuickAdd 供应商清单：无「XDF 默认」供应商则创建，有则更新 endpoint + key（key 走既有 SecretStorage 通道）+ 把验证拉到的模型清单带进 `models`。词表工具等 `ai.prompt` 调用方自动用上，老师无需再碰 QuickAdd 原生 AI 设置页。
+- [ ] **消费方读取约定**：tookits / Verbatim `vault.adapter.read` + `JSON.parse`；文件不存在或解析失败 → 回退各自旧配置；不声明 manifest 硬依赖。凭证文件**不含模型名**（模型名归各插件 + 「检测模型」下拉）。
+- [ ] 关联大工程（跨线，排期见根 PROGRESS §五.6）：统一 AI 设置页外观 + 各插件「检测模型」，base 侧模型发现已有、主要是 tookits / Verbatim 移植。
+- 验收：凭证块保存后文件落盘且重启不被覆盖；词表工具用全局默认凭证跑通；禁用 base 后 tookits / Verbatim 回退自有配置不崩。
+
+---
+
 ### A. 代码审查整改（中）
 
 - [ ] **对 `TFile[]` 调用 `sort()` 未传比较器** — `src/xdf/scripts/presets/行政工作/周例会记录.ts`、`src/xdf/scripts/presets/行政工作/例会添加页面.ts`（旧审查链接指向已不存在的 `Test/base-refined`，2026-11-06 改为现行相对路径；行号仍以动手时源码为准）

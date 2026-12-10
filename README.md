@@ -37,7 +37,7 @@ XDF 教学系统核心 Obsidian 插件：在 [QuickAdd](https://github.com/chhou
 
 - 档案页：`#档案` + `#vip`（一对一）/ `#class`（班课）
 - 课次页：`#课程记录` + `#vip` / `#class`，frontmatter `links` 维护 上一课 → 档案首页 → 下一课 链接链
-- 公共工具函数集中在 `00.SYSTEM/xdf_base/utils/ArchiveUtils.js`，业务脚本只做编排
+- 公共工具函数集中在 `00.SYSTEM/xdf_base/scripts/assets/ArchiveUtils.js`（assets 类别释放，不进菜单/面板），业务脚本只做编排
 
 ### 4. AI 能力
 
